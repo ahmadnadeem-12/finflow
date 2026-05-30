@@ -180,7 +180,7 @@ function WelcomeHome({ setActiveTab }) {
       </div>
 
       {/* Quick Stats Vitals Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: "Active Business Clients", value: "42 clients", icon: User, color: "text-indigo-650 dark:text-indigo-400", bg: "bg-indigo-50 dark:bg-indigo-950/20" },
           { label: "Invoices Dispatched", value: "284 invoices", icon: FileText, color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/20" },
@@ -202,7 +202,7 @@ function WelcomeHome({ setActiveTab }) {
 
       {/* Step-by-Step Platform Workflow */}
       <div className="space-y-6">
-        <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">// Step-by-Step Platform Workflow</h3>
+        <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">Step-by-Step Platform Workflow</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { step: "01", title: "Select Subscription Tier", desc: "Choose between Starter, Growth, or Enterprise plans. Features toggle instantly with easy 20% annual discount switch." },
@@ -222,7 +222,7 @@ function WelcomeHome({ setActiveTab }) {
 
       {/* FinFlow Platform Key Core Highlights */}
       <div className="space-y-6">
-        <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">// FinFlow Core Platform Highlights</h3>
+        <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">FinFlow Core Platform Highlights</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             { title: "Subscription Billing Engine", desc: "Interactive plan switcher with live toggles for annual and monthly discounts.", icon: Zap, color: "text-indigo-600 dark:text-indigo-400" },
@@ -417,8 +417,8 @@ function ReceiptModal({ transaction, onClose }) {
             </div>
           </div>
 
-          <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
-            <table className="w-full text-sm">
+          <div className="w-full overflow-x-auto custom-scroll border border-slate-200 dark:border-slate-800 rounded-2xl">
+            <table className="w-full text-sm min-w-[500px] sm:min-w-0">
               <thead className="bg-slate-50 dark:bg-slate-800/60">
                 <tr className="border-b border-slate-200 dark:border-slate-800">
                   <th className="text-left px-4 py-3 text-xs font-bold text-slate-400 uppercase">Item Description</th>
@@ -881,7 +881,7 @@ function Analytics() {
       </Card>
 
       {/* Summary cards with elegant highlights */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: "Best Month", value: fmt(Math.max(...REVENUE_DATA.map(d => d[view]))), icon: TrendingUp, color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-950/20", hoverBorder: "hover:border-emerald-500/30 hover:shadow-emerald-950/10" },
           { label: "Worst Month", value: fmt(Math.min(...REVENUE_DATA.map(d => d[view]))), icon: TrendingDown, color: "text-red-500 dark:text-red-400", bg: "bg-red-50 dark:bg-red-950/20", hoverBorder: "hover:border-red-500/30 hover:shadow-red-950/10" },
@@ -1080,7 +1080,12 @@ export default function FinFlowPortal() {
               </nav>
 
               <div className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
-                <div className="flex items-center gap-3 px-4">
+                <motion.button whileTap={{ scale: 0.95 }} onClick={() => setDark(d => !d)}
+                  className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors">
+                  {dark ? <Sun size={16} /> : <Moon size={16} />}
+                  {dark ? "Light Mode" : "Dark Mode"}
+                </motion.button>
+                <div className="flex items-center gap-3 px-4 pb-2">
                   <div className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center text-xs font-bold text-white flex-shrink-0">JD</div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">Jane Doe</div>

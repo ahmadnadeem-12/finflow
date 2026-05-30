@@ -56,3 +56,10 @@ html.dark body { background: #020617; }
   }
 }
 
+/* Premium scrollable responsive table container class */
+.table-responsive-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
